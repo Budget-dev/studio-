@@ -22,9 +22,11 @@ import {
   Terminal,
   Zap,
   Search,
-  Cloud
+  Cloud,
+  Globe as GlobeIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Globe } from '@/components/Globe';
 
 export function SpecAnalyzer() {
   const [pcSpecs, setPcSpecs] = useState('');
@@ -119,6 +121,47 @@ export function SpecAnalyzer() {
                 </>
               )}
             </Button>
+          </div>
+
+          {/* Global Network Section */}
+          <div className="mt-8 p-8 border-4 border-foreground bg-foreground text-background space-y-6 shadow-[10px_10px_0px_0px_rgba(0,0,0,0.1)]">
+            <div className="flex items-center justify-between border-b border-background/20 pb-4">
+              <div className="space-y-1">
+                <h3 className="font-headline text-2xl font-black italic uppercase leading-none">Global_Network_Active</h3>
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-60">1,000,000+ USER_NODES VERIFIED</p>
+              </div>
+              <GlobeIcon className="w-10 h-10 animate-pulse" />
+            </div>
+            
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="w-full max-w-[220px] aspect-square relative group">
+                <div className="absolute inset-0 bg-background/5 rounded-full animate-ping" />
+                <Globe 
+                  className="w-full h-full relative z-10"
+                  markers={[
+                    { id: '1', location: [37.7749, -122.4194], label: 'SF_NODE' },
+                    { id: '2', location: [51.5074, -0.1278], label: 'LDN_NODE' },
+                    { id: '3', location: [35.6762, 139.6503], label: 'TKY_NODE' },
+                    { id: '4', location: [28.6139, 77.2090], label: 'NDL_NODE' }
+                  ]}
+                />
+              </div>
+              <div className="flex-1 space-y-4">
+                <p className="font-headline text-sm font-black uppercase leading-tight tracking-tight">
+                  We have 1 million users to check the pc and using cloud consoles and we are worlds no 1 cloud console provided with less prices.
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="border border-background/20 p-3 bg-background/5">
+                    <p className="text-[8px] uppercase font-bold opacity-50 mb-1">Status</p>
+                    <p className="text-xs font-black uppercase italic">Leaderboard_#1</p>
+                  </div>
+                  <div className="border border-background/20 p-3 bg-background/5">
+                    <p className="text-[8px] uppercase font-bold opacity-50 mb-1">Pricing</p>
+                    <p className="text-xs font-black uppercase italic">Min_Override</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
