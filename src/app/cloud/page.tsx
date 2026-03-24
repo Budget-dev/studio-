@@ -3,13 +3,15 @@
 import React from 'react';
 import { Navigation } from '@/components/Navigation';
 import { BeamsBackground } from '@/components/BeamsBackground';
-import { Cloud, Cpu, HardDrive, Gamepad2, CheckCircle2, Zap, ArrowRight, ShieldCheck, Activity } from 'lucide-react';
+import { Cloud, Cpu, HardDrive, Zap, ArrowRight, ShieldCheck, Activity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import NumberFlow from "@number-flow/react";
+import Link from 'next/link';
 
-const nodes = [
+export const cloudNodes = [
   {
+    id: 'node-lite',
     name: 'NODE_LITE',
     ram: '8GB DDR4',
     storage: '1TB NVMe SSD',
@@ -17,9 +19,11 @@ const nodes = [
     price: 149,
     gameCount: '5,000+',
     games: ['GTA V', 'League', 'Valorant'],
-    color: 'border-white/20'
+    color: 'border-white/20',
+    description: 'Perfect for competitive eSports and classic titles. High-efficiency node synchronization.'
   },
   {
+    id: 'node-pro',
     name: 'NODE_PRO',
     ram: '16GB DDR4',
     storage: '2TB NVMe SSD',
@@ -28,9 +32,11 @@ const nodes = [
     gameCount: '25,000+',
     games: ['Cyberpunk 2077', 'Warzone', 'RDR2'],
     color: 'border-white/40',
-    popular: true
+    popular: true,
+    description: 'The standard for modern AAA gaming. Optimized for 1080p Ultra performance.'
   },
   {
+    id: 'node-ultra',
     name: 'NODE_ULTRA',
     ram: '32GB DDR5',
     storage: '2TB GEN4 SSD',
@@ -38,9 +44,11 @@ const nodes = [
     price: 899,
     gameCount: '45,000+',
     games: ['Black Myth: Wukong', 'Elden Ring', 'Alan Wake 2'],
-    color: 'border-white/60'
+    color: 'border-white/60',
+    description: 'Unleash 1440p mastery. High-bandwidth DDR5 architecture for seamless streaming.'
   },
   {
+    id: 'node-god',
     name: 'NODE_GOD',
     ram: '64GB DDR5',
     storage: '4TB GEN5 SSD',
@@ -48,7 +56,8 @@ const nodes = [
     price: 1499,
     gameCount: 'ALL_TITLES',
     games: ['Flight Sim', 'UE5_Dev', '8K_Gaming'],
-    color: 'border-white'
+    color: 'border-white',
+    description: 'The absolute pinnacle of cloud computation. 4K/8K ready. No compromises allowed.'
   }
 ];
 
@@ -80,13 +89,13 @@ export default function CloudConsolePage() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {nodes.map((node, i) => (
+          {cloudNodes.map((node, i) => (
             <motion.div 
               key={i}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
-              className={`p-8 border-4 bg-black/60 backdrop-blur-md flex flex-col justify-between hover:invert transition-all group ${node.color} ${node.popular ? 'shadow-[0_0_30px_rgba(255,255,255,0.2)]' : ''}`}
+              className={`p-8 border-4 bg-black/60 backdrop-blur-md flex flex-col justify-between hover:bg-white/5 transition-all group ${node.color} ${node.popular ? 'shadow-[0_0_30px_rgba(255,255,255,0.1)]' : ''}`}
             >
               <div className="space-y-8">
                 <div className="flex justify-between items-start">
@@ -135,9 +144,11 @@ export default function CloudConsolePage() {
                   </span>
                   <span className="text-[10px] font-black uppercase opacity-40">/MO</span>
                 </div>
-                <Button className="w-full h-14 rounded-none bg-white text-black font-black uppercase tracking-widest text-[10px] hover:bg-white/90">
-                  DEPLOY_NODE <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
+                <Link href={`/cloud/${node.id}`}>
+                  <Button className="w-full h-14 rounded-none bg-white text-black font-black uppercase tracking-widest text-[10px] hover:bg-white/90">
+                    DEPLOY_NODE <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </Link>
               </div>
             </motion.div>
           ))}
