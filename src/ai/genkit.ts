@@ -1,12 +1,14 @@
 
 import {genkit} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
+import {openAI} from 'genkitx-openai';
 
 export const ai = genkit({
   plugins: [
-    googleAI({
-      apiKey: process.env.GOOGLE_GENAI_API_KEY || process.env.GEMINI_API_KEY,
+    openAI({
+      apiKey: process.env.OPENROUTER_API_KEY,
+      baseURL: 'https://openrouter.ai/api/v1',
     }),
   ],
-  model: 'googleai/gemini-1.5-flash',
+  // Using a highly capable and fast model available via OpenRouter
+  model: 'openai/google/gemini-2.0-flash-001',
 });

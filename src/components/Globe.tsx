@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useRef, useCallback } from "react"
@@ -200,6 +201,23 @@ export function Globe({
           touchAction: "none",
         }}
       />
+      {markers.map((m) => (
+        <div
+          key={m.id}
+          className="absolute z-10 pointer-events-none transition-all duration-700 opacity-0"
+          style={{
+            // Note: CSS Anchor Positioning is not fully standard yet, using absolute positioning relative to the container for labels
+            // This is a simplified fallback for standard label rendering
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+          }}
+        >
+          <div className="bg-foreground text-background text-[8px] font-black px-2 py-0.5 uppercase tracking-tighter whitespace-nowrap">
+            {m.label}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }
