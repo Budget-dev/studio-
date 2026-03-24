@@ -1,39 +1,113 @@
 'use client';
 
+import React from 'react';
 import Link from 'next/link';
-import { Shield, User, Terminal, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Shield, Menu, X, Terminal, MessageSquare, LayoutDashboard } from 'lucide-react';
+import { Sheet, SheetContent, SheetFooter } from '@/components/ui/sheet';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export function Navigation() {
+  const [open, setOpen] = React.useState(false);
+
+  const links = [
+    {
+      label: 'Home',
+      href: '/',
+      icon: Shield,
+    },
+    {
+      label: 'Analyzer',
+      href: '/analyzer',
+      icon: Terminal,
+    },
+    {
+      label: 'Chat_Guide',
+      href: '/chat',
+      icon: MessageSquare,
+    },
+  ];
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[60] border-b-4 border-foreground bg-background/95 backdrop-blur-md">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <Shield className="w-8 h-8 text-foreground group-hover:rotate-12 transition-transform" strokeWidth={2.5} />
-          <span className="font-headline text-xl font-black tracking-tighter italic">GUARD_OS</span>
-        </Link>
-        <div className="flex items-center gap-6">
-          <div className="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.2em]">
-            <Link href="/" className="hover:text-muted-foreground transition-colors">Home</Link>
-            <Link href="/analyzer" className="hover:text-muted-foreground transition-colors flex items-center gap-2">
-              <Terminal className="w-3 h-3" />
-              Analyzer
-            </Link>
-            <Link href="/chat" className="hover:text-muted-foreground transition-colors flex items-center gap-2">
-              <MessageSquare className="w-3 h-3" />
-              Chat_Guide
-            </Link>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href="/analyzer">
-              <Button variant="outline" size="sm" className="font-headline uppercase tracking-tighter border-2 border-foreground rounded-none font-black hover:bg-foreground hover:text-background transition-all">
-                <User className="w-4 h-4 mr-2" />
-                DASHBOARD
-              </Button>
-            </Link>
-          </div>
+    <header className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-50 w-full border-b-4 border-foreground backdrop-blur-lg">
+      <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6">
+        <div className="flex items-center gap-3 group cursor-pointer">
+          <Link href="/" className="flex items-center gap-3">
+            <Shield className="size-8 text-foreground group-hover:rotate-12 transition-transform" strokeWidth={2.5} />
+            <p className="font-headline text-xl font-black tracking-tighter italic uppercase">GUARD_OS</p>
+          </Link>
         </div>
-      </div>
-    </nav>
+        
+        <div className="hidden items-center gap-4 lg:flex">
+          {links.map((link) => (
+            <Link
+              key={link.label}
+              className={cn(
+                buttonVariants({ variant: 'ghost' }),
+                "font-black uppercase text-[10px] tracking-widest hover:bg-foreground hover:text-background rounded-none transition-all"
+              )}
+              href={link.href}
+            >
+              <link.icon className="mr-2 size-3" />
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/analyzer">
+            <Button className="bg-foreground text-background font-black text-[10px] uppercase tracking-widest rounded-none border-2 border-foreground hover:invert transition-all">
+              <LayoutDashboard className="mr-2 size-3" />
+              DASHBOARD
+            </Button>
+          </Link>
+        </div>
+
+        <div className="lg:hidden flex items-center gap-2">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <Button 
+              size="icon" 
+              variant="outline" 
+              onClick={() => setOpen(true)}
+              className="border-2 border-foreground rounded-none bg-background text-foreground"
+            >
+              <Menu className="size-6" />
+            </Button>
+            <SheetContent
+              className="bg-background border-r-4 border-foreground gap-0 backdrop-blur-lg w-[300px]"
+              side="left"
+            >
+              <div className="flex flex-col gap-y-4 pt-12 px-4">
+                <div className="flex items-center gap-3 mb-8">
+                  <Shield className="size-8 text-foreground" strokeWidth={2.5} />
+                  <p className="font-headline text-xl font-black tracking-tighter italic uppercase">GUARD_OS</p>
+                </div>
+                {links.map((link) => (
+                  <Link
+                    key={link.label}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      buttonVariants({
+                        variant: 'ghost',
+                        className: 'justify-start rounded-none font-black uppercase text-sm tracking-widest border-2 border-transparent hover:border-foreground',
+                      }),
+                    )}
+                    href={link.href}
+                  >
+                    <link.icon className="mr-3 size-4" />
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="pt-8">
+                  <Link href="/analyzer" onClick={() => setOpen(false)}>
+                    <Button className="w-full bg-foreground text-background font-black text-xs uppercase tracking-widest rounded-none border-2 border-foreground hover:invert transition-all h-12">
+                      <LayoutDashboard className="mr-2 size-4" />
+                      ACCESS_DASHBOARD
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </nav>
+    </header>
   );
 }
