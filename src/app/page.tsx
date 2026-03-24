@@ -5,8 +5,7 @@ import React, { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, typ
 import * as THREE from "three"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { PerspectiveCamera } from "@react-three/drei"
-import { ArrowRight, Github, Star, Shield, Zap, Activity, HardDrive } from "lucide-react"
-import { SpecAnalyzer } from "@/components/SpecAnalyzer"
+import { ArrowRight, Github, Star, Shield } from "lucide-react"
 
 // ============================================================================
 // BEAMS COMPONENT (3D Background)
@@ -492,8 +491,8 @@ export default function Home() {
       </nav>
 
       {/* Hero Content */}
-      <main className="relative z-10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 pt-20 pb-24">
+      <main className="relative z-10 flex min-h-[calc(100vh-5rem)] items-center">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24">
           <div className="mx-auto max-w-4xl text-center space-y-10">
             {/* Badge */}
             <div className="mb-8 inline-flex items-center border-2 border-white/10 bg-white/5 backdrop-blur-xl px-6 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/90 font-headline italic">
@@ -541,43 +540,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        {/* Analyzer Section */}
-        <div id="analyzer" className="mx-auto max-w-7xl px-6 lg:px-8 py-24 border-t-8 border-white">
-          <SpecAnalyzer />
-        </div>
-
-        {/* Features Grid */}
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24 grid md:grid-cols-3 border-y-8 border-white">
-          {[
-            { icon: Zap, title: 'AI_PRECISION', desc: 'Gemini 1.5 Flash analyzes raw tech logs to give you a 99.9% accurate compatibility verdict.' },
-            { icon: Activity, title: 'REAL_TIME_MAPPING', desc: 'Verify vertex shaders and core clock speeds against the latest game builds instantly.' },
-            { icon: HardDrive, title: 'SPEC_DUMP', desc: 'Simply paste your DxDiag or system logs and let the neural protocol handle the rest.' }
-          ].map((feat, i) => (
-            <div key={i} className="p-12 border-white md:border-r-8 last:border-r-0 hover:bg-white hover:text-black transition-all group cursor-crosshair">
-              <feat.icon className="w-16 h-16 mb-8 group-hover:scale-110 transition-transform" strokeWidth={2.5} />
-              <h3 className="font-headline text-3xl font-black uppercase italic tracking-tighter mb-4">{feat.title}</h3>
-              <p className="font-bold text-sm leading-relaxed opacity-60 group-hover:opacity-100">{feat.desc}</p>
-            </div>
-          ))}
-        </div>
       </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 py-12 border-t-8 border-white bg-black">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center gap-3">
-             <Shield className="w-6 h-6 text-white" />
-             <span className="font-headline text-lg font-black italic uppercase tracking-tighter">GAMESPEC_GUARD</span>
-          </div>
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-30 font-headline">© 2024 TERMINAL_HARDWARE_SYSTEMS. ALL_RIGHTS_RESERVED.</p>
-          <div className="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] font-headline">
-            <a href="#" className="hover:underline">DOCS</a>
-            <a href="#" className="hover:underline">PRIVACY</a>
-            <a href="#" className="hover:underline">TERMS</a>
-          </div>
-        </div>
-      </footer>
 
       {/* Global Grain/Noise Overlay */}
       <div className="absolute inset-0 z-[100] pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
