@@ -140,6 +140,11 @@ export function PricingSection({
     x: number | null;
     y: number | null;
   }>({ x: null, y: null });
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY } = event;
@@ -184,10 +189,12 @@ export function PricingSection({
       onMouseLeave={() => setMousePosition({ x: null, y: null })}
       className="relative w-full bg-background py-24 sm:py-32 border-t-8 border-foreground"
     >
-      <InteractiveStarfield
-        mousePosition={mousePosition}
-        containerRef={containerRef}
-      />
+      {isMounted && (
+        <InteractiveStarfield
+          mousePosition={mousePosition}
+          containerRef={containerRef}
+        />
+      )}
       <div className="relative z-10 container mx-auto px-4 md:px-6">
         <div className="max-w-4xl mx-auto text-center space-y-6 mb-20">
           <div className="inline-flex items-center border-2 border-foreground bg-foreground text-background px-4 py-1 text-[10px] font-black uppercase tracking-[0.4em] italic font-headline">
