@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "High-tech computer hardware setup in black and white",
+      "imageUrl": "https://picsum.photos/seed/pc-hardware/1200/600",
+      "imageHint": "computer hardware"
+    },
+    {
+      "id": "game-1",
+      "description": "Futuristic cyberpunk city game art",
+      "imageUrl": "https://picsum.photos/seed/cyberpunk/400/300",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "game-2",
+      "description": "Epic fantasy landscape with mountains",
+      "imageUrl": "https://picsum.photos/seed/fantasy/400/300",
+      "imageHint": "fantasy landscape"
+    },
+    {
+      "id": "game-3",
+      "description": "Space exploration ship and planets",
+      "imageUrl": "https://picsum.photos/seed/space/400/300",
+      "imageHint": "outer space"
+    }
+  ]
 }
