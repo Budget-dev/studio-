@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, type FC, type ReactNode } from "react"
@@ -410,14 +409,14 @@ const Beams: FC<BeamsProps> = ({
 
 export default function Home() {
   const logos = [
-    { src: "#", alt: "NVIDIA" },
-    { src: "#", alt: "INTEL" },
-    { src: "#", alt: "AMD" },
-    { src: "#", alt: "RAZER" },
-    { src: "#", alt: "ASUS" },
-    { src: "#", alt: "LOGITECH" },
-    { src: "#", alt: "CORSAIR" },
-    { src: "#", alt: "GIGABYTE" },
+    { src: "/logos/nvidia.svg", alt: "NVIDIA" },
+    { src: "/logos/intel.svg", alt: "INTEL" },
+    { src: "/logos/amd.svg", alt: "AMD" },
+    { src: "/logos/razer.svg", alt: "RAZER" },
+    { src: "/logos/asus.svg", alt: "ASUS" },
+    { src: "/logos/logitech.svg", alt: "LOGITECH" },
+    { src: "/logos/corsair.svg", alt: "CORSAIR" },
+    { src: "/logos/gigabyte.svg", alt: "GIGABYTE" },
   ];
 
   return (
@@ -438,7 +437,7 @@ export default function Home() {
 
       <Navigation />
 
-      <main className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-24 space-y-32">
+      <main className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-24 space-y-16">
         <div className="max-w-4xl space-y-12">
           <div className="inline-flex items-center border-2 border-white/10 bg-white/5 backdrop-blur-xl px-6 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/90 font-headline italic">
             <Gamepad2 className="mr-3 h-4 w-4 text-white" />
@@ -470,7 +469,10 @@ export default function Home() {
           </div>
         </div>
 
-        <SpecAnalyzer />
+        {/* ANALYZER MOVED UP FOR BETTER VISIBILITY */}
+        <section className="relative z-20">
+          <SpecAnalyzer />
+        </section>
 
         {/* Global Network Section */}
         <section className="bg-white text-black py-24 -mx-6 lg:-mx-8 px-6 lg:px-8 border-y-8 border-black">

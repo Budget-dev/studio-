@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -239,10 +238,16 @@ export function SpecAnalyzer() {
               </div>
 
               {results.compatibilityVerdict === 'Not Compatible' && (
-                <Button className="w-full h-20 rounded-none bg-foreground text-background font-black text-2xl uppercase italic tracking-tighter hover:invert transition-all border-4 border-foreground">
-                  <Cloud className="mr-4 h-8 w-8" />
-                  ACTIVATE_CLOUD_NODE - ₹1,000/MO
-                </Button>
+                <div className="space-y-4">
+                  <div className="p-6 bg-foreground text-background border-4 border-foreground animate-pulse">
+                    <h4 className="text-3xl font-black uppercase italic tracking-tighter">PLAY ANY GAME ANYWHERE</h4>
+                    <p className="text-[10px] font-bold uppercase tracking-widest mt-1">BYPASS_HARDWARE_LIMITATIONS_PROTOCOL</p>
+                  </div>
+                  <Button className="w-full h-20 rounded-none bg-foreground text-background font-black text-2xl uppercase italic tracking-tighter hover:invert transition-all border-4 border-foreground shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]">
+                    <Cloud className="mr-4 h-8 w-8" />
+                    ACTIVATE_CLOUD_NODE - ₹1,000/MO
+                  </Button>
+                </div>
               )}
             </div>
           )}
@@ -255,10 +260,16 @@ export function SpecAnalyzer() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Gamepad2 className="w-10 h-10" />
-              <h2 className="text-5xl font-black italic tracking-tighter uppercase leading-none">Compatible_Deployments</h2>
+              <h2 className="text-5xl font-black italic tracking-tighter uppercase leading-none">Compatible_Games</h2>
             </div>
             <div className="h-2 w-32 bg-foreground/10 hidden md:block" />
           </div>
+
+          {results?.compatibilityVerdict === 'Not Compatible' && (
+            <div className="bg-foreground text-background p-4 mb-4 font-black uppercase text-xs italic">
+              Don't worry! You can run these alternative titles smoothly on your current rig:
+            </div>
+          )}
 
           <div className="grid md:grid-cols-3 gap-8">
             {recommendations.recommendedGames.map((game, idx) => (
