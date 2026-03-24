@@ -5,7 +5,9 @@ import React, { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, typ
 import * as THREE from "three"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { PerspectiveCamera } from "@react-three/drei"
-import { ArrowRight, Github, Star, Shield } from "lucide-react"
+import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive } from "lucide-react"
+import { Navigation } from "@/components/Navigation"
+import { SpecAnalyzer } from "@/components/SpecAnalyzer"
 
 // ============================================================================
 // BEAMS COMPONENT (3D Background)
@@ -399,50 +401,14 @@ const Beams: FC<BeamsProps> = ({
 }
 
 // ============================================================================
-// BUTTON COMPONENT
-// ============================================================================
-
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "default" | "outline" | "ghost"
-  size?: "sm" | "lg"
-  children: React.ReactNode
-}
-
-const ShimmerButton = ({ variant = "default", size = "sm", className = "", children, ...props }: ButtonProps) => {
-  const baseClasses =
-    "inline-flex items-center justify-center font-headline uppercase tracking-widest font-black transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 disabled:pointer-events-none disabled:opacity-50 italic"
-
-  const variants = {
-    default: "bg-white text-black hover:bg-gray-100",
-    outline: "border-2 border-white/20 bg-white/5 backdrop-blur-xl text-white hover:bg-white/10 hover:border-white/30",
-    ghost: "text-white/90 hover:text-white hover:bg-white/10",
-  }
-
-  const sizes = {
-    sm: "h-10 px-6 text-xs",
-    lg: "px-10 py-6 text-xl",
-  }
-
-  return (
-    <button
-      className={`group relative overflow-hidden ${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`}
-      {...props}
-    >
-      <span className="relative z-10 flex items-center">{children}</span>
-      <div className="absolute inset-0 -top-2 -bottom-2 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
-    </button>
-  )
-}
-
-// ============================================================================
 // MAIN HOME COMPONENT
 // ============================================================================
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-black">
-      {/* Beams Background */}
-      <div className="absolute inset-0 z-0">
+    <div className="relative min-h-screen w-full overflow-hidden bg-black text-white">
+      {/* 3D Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
         <Beams
           beamWidth={2.5}
           beamHeight={18}
@@ -455,98 +421,57 @@ export default function Home() {
         />
       </div>
 
-      {/* Glassmorphic Navbar */}
-      <nav className="relative z-50 w-full">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between">
+      <Navigation />
+
+      <main className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-24">
+        <div className="max-w-4xl space-y-12 mb-20">
+          <div className="inline-flex items-center border-2 border-white/10 bg-white/5 backdrop-blur-xl px-6 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/90 font-headline italic">
+            <Terminal className="mr-3 h-4 w-4 text-white" />
+            DIAGNOSTIC_PROTOCOL_V2.0
+          </div>
+          
+          <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.85]">
+            HARDWARE <br />
+            <span className="text-stroke-1 opacity-30">INTELLIGENCE.</span>
+          </h1>
+
+          <p className="text-xl md:text-2xl font-bold border-l-8 border-white pl-8 max-w-2xl leading-tight">
+            Advanced neural-mapping for hardware compatibility. Ensure peak performance for next-gen software deployments.
+          </p>
+
+          <div className="flex flex-wrap gap-8 pt-4">
             <div className="flex items-center gap-3">
-              <Shield className="w-8 h-8 text-white" />
-              <span className="text-2xl font-black text-white tracking-tighter font-headline italic uppercase">GAMESPEC_GUARD</span>
+              <Zap className="w-5 h-5" />
+              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Instant_Scan</span>
             </div>
-
-            <div className="hidden md:flex items-center space-x-1 rounded-none bg-white/5 backdrop-blur-xl border-2 border-white/10 p-1">
-              {['Analyzer', 'Cloud_Bypass', 'Docs', 'Trials'].map((item) => (
-                <a 
-                  key={item}
-                  href={`#${item.toLowerCase()}`} 
-                  className="px-6 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white/90 transition-all hover:bg-white/10 hover:text-white font-headline"
-                >
-                  {item}
-                </a>
-              ))}
+            <div className="flex items-center gap-3">
+              <Activity className="w-5 h-5" />
+              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Neural_Mapping</span>
             </div>
-
-            <div className="flex items-center space-x-4">
-              <ShimmerButton variant="ghost" size="sm" className="hidden sm:flex">
-                <Github className="mr-2 h-4 w-4" />
-                GITHUB
-              </ShimmerButton>
-              <ShimmerButton size="sm">
-                GET_STARTED
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </ShimmerButton>
+            <div className="flex items-center gap-3">
+              <HardDrive className="w-5 h-5" />
+              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">System_Audit</span>
             </div>
           </div>
         </div>
-      </nav>
 
-      {/* Hero Content */}
-      <main className="relative z-10 flex min-h-[calc(100vh-5rem)] items-center">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24">
-          <div className="mx-auto max-w-4xl text-center space-y-10">
-            {/* Badge */}
-            <div className="mb-8 inline-flex items-center border-2 border-white/10 bg-white/5 backdrop-blur-xl px-6 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/90 font-headline italic">
-              <Star className="mr-3 h-4 w-4 text-white fill-current" />
-              NEURAL_HARDWARE_INTELLIGENCE_V1.0
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-5xl font-black tracking-tighter text-white sm:text-7xl lg:text-9xl font-headline uppercase leading-[0.85] italic">
-              ANALYZE{" "}
-              <span className="bg-gradient-to-r from-white via-gray-300 to-gray-500 bg-clip-text text-transparent">
-                EVERY
-              </span>{" "}
-              NODE.
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-xl leading-tight text-white/80 md:text-2xl max-w-3xl mx-auto font-body font-bold border-l-8 border-white pl-8 text-left">
-              Advanced Gemini-driven diagnostic protocols for high-fidelity hardware mapping. Ensure total compatibility for the next generation of software deployments.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <ShimmerButton size="lg" className="shadow-[20px_20px_0px_0px_rgba(255,255,255,0.1)] hover:shadow-none hover:translate-x-2 hover:translate-y-2">
-                INITIATE_SCAN
-                <ArrowRight className="ml-3 h-6 w-6" />
-              </ShimmerButton>
-              <ShimmerButton variant="outline" size="lg">
-                CLOUD_OVERRIDE
-              </ShimmerButton>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 max-w-3xl mx-auto pt-12 border-t-2 border-white/10">
-              {[
-                { val: '99.9%', label: 'ACCURACY' },
-                { val: '1.2M', label: 'NODES_SCANNED' },
-                { val: 'REAL-TIME', label: 'DATA_STREAM' }
-              ].map((stat, i) => (
-                <div key={i} className="text-center group">
-                  <div className="text-4xl font-black text-white mb-2 font-headline italic group-hover:scale-110 transition-transform">{stat.val}</div>
-                  <div className="text-white/40 text-[10px] uppercase font-black tracking-[0.4em] font-headline">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <SpecAnalyzer />
       </main>
 
-      {/* Global Grain/Noise Overlay */}
-      <div className="absolute inset-0 z-[100] pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-      
-      {/* Scanline Effect */}
-      <div className="scanline" />
+      {/* Footer */}
+      <footer className="relative z-10 border-t-4 border-white/10 py-12 bg-black/50 backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="text-center md:text-left">
+            <h4 className="font-headline font-black text-xl italic text-white">GAMESPEC_GUARD</h4>
+            <p className="text-[10px] uppercase font-black tracking-[0.2em] opacity-40 text-white">© 2024 TERMINAL_HARDWARE_SYSTEMS</p>
+          </div>
+          <div className="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] opacity-60 text-white">
+            <a href="#" className="hover:opacity-100 transition-opacity">Documentation</a>
+            <a href="#" className="hover:opacity-100 transition-opacity">Privacy</a>
+            <a href="#" className="hover:opacity-100 transition-opacity">Affiliate</a>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
