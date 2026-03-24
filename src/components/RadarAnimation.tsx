@@ -129,11 +129,16 @@ export function RadarScanning() {
 
 export function IdleEmblem() {
   return (
-    <div className="flex flex-col items-center justify-center space-y-8 py-20 opacity-20">
-      <Shield className="w-48 h-48" strokeWidth={0.5} />
+    <div className="flex flex-col items-center justify-center space-y-8 py-10">
+      <div className="relative">
+        <Shield className="w-40 h-40 opacity-10" strokeWidth={1} />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <Shield className="w-24 h-24 opacity-40" strokeWidth={2} />
+        </div>
+      </div>
       <div className="text-center space-y-2">
-        <p className="text-4xl font-black italic tracking-tighter uppercase">Guard_Standby</p>
-        <p className="text-[10px] font-black uppercase tracking-[0.4em]">Awaiting diagnostic command</p>
+        <p className="text-4xl font-black italic tracking-tighter uppercase opacity-80">GUARD_STANDBY</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-40">AWAITING DIAGNOSTIC COMMAND</p>
       </div>
     </div>
   );
