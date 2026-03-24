@@ -123,41 +123,38 @@ export function Globe({
     if (!canvasRef.current) return
     const canvas = canvasRef.current
     let globe: ReturnType<typeof createGlobe> | null = null
-    let animationId: number
     let phi = 0
 
-    function init() {
-      const width = canvas.offsetWidth
-      if (width === 0 || globe) return
+    const width = canvas.offsetWidth
+    if (width === 0) return
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      globe = createGlobe(canvas, {
-        devicePixelRatio: dpr,
-        width: width * dpr,
-        height: width * dpr,
-        phi: 0,
-        theta,
-        dark,
-        diffuse,
-        mapSamples,
-        mapBrightness,
-        baseColor,
-        markerColor,
-        glowColor,
-        markerElevation,
-        markers: markers.map((m) => ({
-          location: m.location,
-          size: markerSize,
-        })),
-        arcs: arcs.map((a) => ({
-          from: a.from,
-          to: a.to,
-        })),
-        arcColor,
-        opacity: 0.8,
-      })
-
-      function animate() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    
+    globe = createGlobe(canvas, {
+      devicePixelRatio: dpr,
+      width: width * dpr,
+      height: width * dpr,
+      phi: 0,
+      theta,
+      dark,
+      diffuse,
+      mapSamples,
+      mapBrightness,
+      baseColor,
+      markerColor,
+      glowColor,
+      markerElevation,
+      markers: markers.map((m) => ({
+        location: m.location,
+        size: markerSize,
+      })),
+      arcs: arcs.map((a) => ({
+        from: a.from,
+        to: a.to,
+      })),
+      arcColor,
+      opacity: 0.8,
+      onRender: (state) => {
         if (!isPausedRef.current) {
           phi += speed
           if (
@@ -177,28 +174,14 @@ export function Globe({
             thetaOffsetRef.current += (thetaMax - thetaOffsetRef.current) * 0.1
           }
         }
-        globe!.update({
-          phi: phi + phiOffsetRef.current + dragOffset.current.phi,
-          theta: theta + thetaOffsetRef.current + dragOffset.current.theta,
-          markers: markers.map((m) => ({
-            location: m.location,
-            size: markerSize,
-          })),
-          arcs: arcs.map((a) => ({
-            from: a.from,
-            to: a.to,
-          })),
-        })
-        animationId = requestAnimationFrame(animate)
+        state.phi = phi + phiOffsetRef.current + dragOffset.current.phi
+        state.theta = theta + thetaOffsetRef.current + dragOffset.current.theta
       }
-      animate()
-      setTimeout(() => canvas && (canvas.style.opacity = "1"))
-    }
+    })
 
-    init()
+    setTimeout(() => canvas && (canvas.style.opacity = "1"))
 
     return () => {
-      if (animationId) cancelAnimationFrame(animationId)
       if (globe) globe.destroy()
     }
   }, [markers, arcs, markerColor, baseColor, arcColor, glowColor, dark, mapBrightness, markerSize, markerElevation, arcWidth, arcHeight, speed, theta, diffuse, mapSamples])
