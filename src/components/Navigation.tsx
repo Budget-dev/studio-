@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Shield, Menu, X, Terminal, MessageSquare, LayoutDashboard } from 'lucide-react';
-import { Sheet, SheetContent, SheetFooter } from '@/components/ui/sheet';
+import { Shield, Menu, Terminal, MessageSquare, LayoutDashboard, Zap, Info, Mail, CreditCard } from 'lucide-react';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -12,19 +12,29 @@ export function Navigation() {
 
   const links = [
     {
-      label: 'Home',
-      href: '/',
-      icon: Shield,
-    },
-    {
       label: 'Analyzer',
       href: '/analyzer',
       icon: Terminal,
     },
     {
+      label: 'Pricing',
+      href: '/#pricing',
+      icon: CreditCard,
+    },
+    {
       label: 'Chat_Guide',
       href: '/chat',
       icon: MessageSquare,
+    },
+    {
+      label: 'About_Us',
+      href: '/about',
+      icon: Info,
+    },
+    {
+      label: 'Contact',
+      href: '/contact',
+      icon: Mail,
     },
   ];
 
@@ -38,13 +48,13 @@ export function Navigation() {
           </Link>
         </div>
         
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {links.map((link) => (
             <Link
               key={link.label}
               className={cn(
                 buttonVariants({ variant: 'ghost' }),
-                "font-black uppercase text-[10px] tracking-widest hover:bg-foreground hover:text-background rounded-none transition-all"
+                "font-black uppercase text-[10px] tracking-widest hover:bg-foreground hover:text-background rounded-none transition-all px-3"
               )}
               href={link.href}
             >
@@ -52,10 +62,10 @@ export function Navigation() {
               {link.label}
             </Link>
           ))}
-          <Link href="/analyzer">
+          <Link href="/analyzer" className="ml-2">
             <Button className="bg-foreground text-background font-black text-[10px] uppercase tracking-widest rounded-none border-2 border-foreground hover:invert transition-all">
-              <LayoutDashboard className="mr-2 size-3" />
-              DASHBOARD
+              <Zap className="mr-2 size-3 fill-current" />
+              INITIATE_AUDIT
             </Button>
           </Link>
         </div>
@@ -86,7 +96,7 @@ export function Navigation() {
                     className={cn(
                       buttonVariants({
                         variant: 'ghost',
-                        className: 'justify-start rounded-none font-black uppercase text-sm tracking-widest border-2 border-transparent hover:border-foreground',
+                        className: 'justify-start rounded-none font-black uppercase text-xs tracking-widest border-2 border-transparent hover:border-foreground',
                       }),
                     )}
                     href={link.href}
@@ -98,8 +108,8 @@ export function Navigation() {
                 <div className="pt-8">
                   <Link href="/analyzer" onClick={() => setOpen(false)}>
                     <Button className="w-full bg-foreground text-background font-black text-xs uppercase tracking-widest rounded-none border-2 border-foreground hover:invert transition-all h-12">
-                      <LayoutDashboard className="mr-2 size-4" />
-                      ACCESS_DASHBOARD
+                      <Zap className="mr-2 size-4 fill-current" />
+                      SYSTEM_DASHBOARD
                     </Button>
                   </Link>
                 </div>

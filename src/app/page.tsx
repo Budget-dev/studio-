@@ -1,6 +1,7 @@
 'use client';
 
 import React from "react"
+import Link from "next/link"
 import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive, Gamepad2, Globe as GlobeIcon, Cloud } from "lucide-react"
 import { Navigation } from "@/components/Navigation"
 import { SpecAnalyzer } from "@/components/SpecAnalyzer"
@@ -59,7 +60,7 @@ export default function Home() {
           </div>
         </div>
 
-        <section className="relative z-20">
+        <section id="analyzer" className="relative z-20">
           <SpecAnalyzer />
         </section>
 
@@ -75,7 +76,7 @@ export default function Home() {
                   <span className="text-gray-300">USER NODES</span>
                 </h2>
                 <p className="text-xl font-bold leading-tight max-w-xl">
-                  We have 1 million users to check the pc and using cloud consoles and we are worlds no 1 cloud console provided with less prices.
+                  We have 1 million users globally checking hardware health and leveraging our world-class cloud infrastructure for peak performance.
                 </p>
                 <div className="grid grid-cols-2 gap-8 border-t-2 border-black pt-8">
                   <div>
@@ -111,7 +112,9 @@ export default function Home() {
           </div>
         </section>
 
-        <PricingSection />
+        <section id="pricing">
+          <PricingSection />
+        </section>
 
         <LogoCloud logos={logos} />
       </main>
@@ -123,9 +126,9 @@ export default function Home() {
             <p className="text-[10px] uppercase font-black tracking-[0.2em] opacity-40 text-white">© 2024 TERMINAL_HARDWARE_SYSTEMS</p>
           </div>
           <div className="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] opacity-60 text-white">
-            <a href="#" className="hover:opacity-100 transition-opacity">Documentation</a>
-            <a href="#" className="hover:opacity-100 transition-opacity">Privacy</a>
-            <a href="#" className="hover:opacity-100 transition-opacity">Cloud Streaming</a>
+            <Link href="/about" className="hover:opacity-100 transition-opacity">About</Link>
+            <Link href="/contact" className="hover:opacity-100 transition-opacity">Contact</Link>
+            <Link href="/analyzer" className="hover:opacity-100 transition-opacity">Cloud Streaming</Link>
           </div>
         </div>
       </footer>
