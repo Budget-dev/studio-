@@ -13,7 +13,8 @@ import {
   Cloud, 
   Zap, 
   Star,
-  ShieldAlert
+  ShieldAlert,
+  ChevronRight
 } from 'lucide-react';
 import { SpecAnalyzer } from '@/components/SpecAnalyzer';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarTrigger, SidebarInset } from '@/components/ui/sidebar';
@@ -25,63 +26,65 @@ export default function AnalyzerMainPage() {
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-background text-foreground font-body">
         {/* App Sidebar */}
-        <Sidebar className="border-r-4 border-foreground">
+        <Sidebar className="border-r-4 border-foreground bg-background" collapsible="icon">
           <SidebarHeader className="p-6">
             <div className="flex items-center gap-3">
               <Terminal className="w-8 h-8" />
-              <span className="font-headline font-black text-xl italic tracking-tighter">GUARD_OS</span>
+              <span className="font-headline font-black text-xl italic tracking-tighter group-data-[collapsible=icon]:hidden">GUARD_OS</span>
             </div>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel className="text-[10px] font-black uppercase tracking-widest px-4 py-2 opacity-40">System_Core</SidebarGroupLabel>
+              <SidebarGroupLabel className="text-[10px] font-black uppercase tracking-widest px-4 py-2 opacity-40 group-data-[collapsible=icon]:hidden">Core_Systems</SidebarGroupLabel>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive className="rounded-none border-l-4 border-foreground">
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span className="font-black uppercase text-xs tracking-tighter">Main_Analyzer</span>
+                  <SidebarMenuButton isActive className="rounded-none border-l-4 border-foreground h-12">
+                    <LayoutDashboard className="w-5 h-5" />
+                    <span className="font-black uppercase text-xs tracking-tighter group-data-[collapsible=icon]:hidden">Main_Analyzer</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton className="rounded-none">
-                    <History className="w-4 h-4" />
-                    <span className="font-black uppercase text-xs tracking-tighter">Audit_Log</span>
+                  <SidebarMenuButton className="rounded-none h-12">
+                    <History className="w-5 h-5" />
+                    <span className="font-black uppercase text-xs tracking-tighter group-data-[collapsible=icon]:hidden">Audit_History</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton className="rounded-none">
-                    <Cloud className="w-4 h-4" />
-                    <span className="font-black uppercase text-xs tracking-tighter">Cloud_Nodes</span>
+                  <SidebarMenuButton className="rounded-none h-12">
+                    <Cloud className="w-5 h-5" />
+                    <span className="font-black uppercase text-xs tracking-tighter group-data-[collapsible=icon]:hidden">Cloud_Nodes</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
 
-            <SidebarGroup className="mt-8">
-              <SidebarGroupLabel className="text-[10px] font-black uppercase tracking-widest px-4 py-2 opacity-40">Hardware_Stats</SidebarGroupLabel>
-              <SidebarGroupContent className="px-4 py-2 space-y-4">
-                <div className="p-4 bg-secondary border-2 border-foreground space-y-2">
-                  <p className="text-[9px] font-black uppercase tracking-widest opacity-50">Trial_Balance</p>
-                  <p className="text-2xl font-black italic tracking-tighter">60_CHECKS</p>
-                  <div className="w-full h-1 bg-foreground/10">
-                    <div className="w-full h-full bg-foreground" />
+            <SidebarGroup className="mt-auto group-data-[collapsible=icon]:hidden">
+              <div className="px-4 py-6">
+                <div className="p-6 bg-foreground text-background space-y-4">
+                  <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-60">Trial_Credits</p>
+                  <div className="space-y-1">
+                    <p className="text-3xl font-black italic tracking-tighter">60_REM</p>
+                    <p className="text-[9px] font-bold uppercase tracking-widest opacity-60">Daily_Audit_Limit</p>
+                  </div>
+                  <div className="w-full h-1 bg-background/20">
+                    <div className="w-full h-full bg-background" />
                   </div>
                 </div>
-              </SidebarGroupContent>
+              </div>
             </SidebarGroup>
           </SidebarContent>
-          <SidebarFooter className="p-4 border-t-2 border-foreground">
+          <SidebarFooter className="p-4 border-t-2 border-foreground group-data-[collapsible=icon]:p-2">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton className="rounded-none opacity-60 hover:opacity-100">
+                <SidebarMenuButton className="rounded-none opacity-60 hover:opacity-100 h-10">
                   <Settings className="w-4 h-4" />
-                  <span className="font-black uppercase text-xs tracking-tighter">Settings</span>
+                  <span className="font-black uppercase text-xs tracking-tighter group-data-[collapsible=icon]:hidden">Settings</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton className="rounded-none text-destructive hover:bg-destructive hover:text-destructive-foreground">
+                <SidebarMenuButton className="rounded-none text-destructive hover:bg-destructive hover:text-destructive-foreground h-10">
                   <LogOut className="w-4 h-4" />
-                  <span className="font-black uppercase text-xs tracking-tighter">Terminate_Session</span>
+                  <span className="font-black uppercase text-xs tracking-tighter group-data-[collapsible=icon]:hidden">Terminate</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -89,88 +92,93 @@ export default function AnalyzerMainPage() {
         </Sidebar>
 
         <SidebarInset className="flex-1 flex flex-col min-w-0">
-          <header className="h-16 border-b-4 border-foreground flex items-center justify-between px-8 bg-background/50 backdrop-blur-sm sticky top-0 z-40">
-            <div className="flex items-center gap-4">
+          <header className="h-16 border-b-4 border-foreground flex items-center justify-between px-8 bg-background/80 backdrop-blur-md sticky top-0 z-40">
+            <div className="flex items-center gap-6">
               <SidebarTrigger />
               <Separator orientation="vertical" className="h-6 w-1 bg-foreground/10" />
               <div className="flex items-center gap-3">
                 <Activity className="w-4 h-4 animate-pulse text-foreground" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">SYSTEM_STATUS: NOMINAL</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-40">SYSTEM_STATUS: NOMINAL</span>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 px-3 py-1 bg-foreground text-background text-[10px] font-black uppercase italic">
-                <Zap className="w-3 h-3 fill-current" /> PRO_USER
+              <div className="flex items-center gap-2 px-4 py-1.5 bg-foreground text-background text-[10px] font-black uppercase italic">
+                <Zap className="w-3 h-3 fill-current" /> PRO_PROTOCOL_V3
               </div>
             </div>
           </header>
 
-          <main className="flex-1 p-8 lg:p-12 overflow-y-auto space-y-12">
-            {/* Header Section */}
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase italic leading-none">
+          <main className="flex-1 p-8 lg:p-16 overflow-y-auto space-y-20 max-w-[1600px] mx-auto w-full">
+            {/* Page Header */}
+            <div className="space-y-6">
+              <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.8] mb-4">
                 HARDWARE_AUDIT <br />
-                <span className="text-stroke-1 opacity-20">COMMAND_CENTER</span>
+                <span className="text-stroke-1 opacity-10">COMMAND_CENTRE</span>
               </h1>
-              <p className="max-w-2xl font-bold text-lg leading-tight border-l-4 border-foreground pl-6">
-                Input your system logs below. Our Gemini 1.5 Flash protocol will map your architecture against target software requirements.
-              </p>
+              <div className="max-w-2xl border-l-8 border-foreground pl-8 py-2">
+                <p className="font-bold text-xl leading-tight uppercase">
+                  Input your system telemetry. Our Gemini 1.5 Flash protocol will map your architecture against software requirements with 99.9% precision.
+                </p>
+              </div>
             </div>
 
             {/* Main Tool */}
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-foreground/5 rounded-none blur-xl group-hover:bg-foreground/10 transition-all duration-500 opacity-0 group-hover:opacity-100" />
-              <div className="relative">
-                <SpecAnalyzer />
-              </div>
+            <div className="relative">
+              <SpecAnalyzer />
             </div>
 
-            {/* Quick Insights Section */}
-            <div className="grid md:grid-cols-3 gap-8 pt-12">
-              <div className="p-8 border-4 border-foreground bg-secondary/30 space-y-4 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-150 transition-transform duration-700">
-                  <Cpu className="w-24 h-24" />
+            {/* Quick Stats Grid */}
+            <div className="grid md:grid-cols-3 gap-0 border-4 border-foreground">
+              <div className="p-10 space-y-6 border-r-4 border-foreground bg-secondary/20 hover:bg-foreground hover:text-background transition-all group">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 border-2 border-foreground group-hover:border-background">
+                    <Cpu className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-2xl font-black italic uppercase tracking-tighter">Recent_Log</h3>
                 </div>
-                <h3 className="font-headline font-black text-xl uppercase italic">Latest_Check</h3>
-                <p className="text-sm font-bold opacity-60 uppercase">NVIDIA RTX 3080 detected in previous session. Optimize for 4K?</p>
-                <Button variant="outline" className="w-full rounded-none border-2 border-foreground font-black text-xs uppercase tracking-widest hover:bg-foreground hover:text-background transition-all">
-                  VIEW_REPORT
+                <p className="text-xs font-bold uppercase tracking-tight opacity-60 group-hover:opacity-100">Audit session ID #84920 completed. RTX 3080 optimization ready.</p>
+                <Button variant="outline" className="w-full rounded-none border-2 border-foreground font-black text-[10px] uppercase tracking-widest group-hover:bg-background group-hover:text-foreground">
+                  VIEW_PROTOCOL_DUMP
                 </Button>
               </div>
 
-              <div className="p-8 border-4 border-foreground bg-foreground text-background space-y-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,0.1)]">
-                <div className="flex items-center gap-3">
-                  <Star className="w-6 h-6 fill-current animate-bounce" />
-                  <h3 className="font-headline font-black text-xl uppercase italic">UPGRADE_ALERT</h3>
+              <div className="p-10 space-y-6 border-r-4 border-foreground bg-foreground text-background">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 border-2 border-background">
+                    <Star className="w-6 h-6 fill-current animate-bounce" />
+                  </div>
+                  <h3 className="text-2xl font-black italic uppercase tracking-tighter">Upgrade_Notice</h3>
                 </div>
-                <p className="text-sm font-bold opacity-80 uppercase leading-snug">Black Myth: Wukong is pushing your GPU to its limit. Enable Cloud Boost?</p>
-                <Button className="w-full rounded-none bg-background text-foreground font-black text-xs uppercase tracking-widest hover:invert transition-all">
-                  ACTIVATE_CLOUD
+                <p className="text-xs font-bold uppercase tracking-tight opacity-80">Cyberpunk 2077 v2.1 requires DLSS 3.5. System needs node update.</p>
+                <Button className="w-full rounded-none bg-background text-foreground font-black text-[10px] uppercase tracking-widest hover:invert">
+                  RESOLVE_NODES
                 </Button>
               </div>
 
-              <div className="p-8 border-4 border-foreground space-y-4 bg-muted/5 group hover:bg-muted/10 transition-colors">
-                <div className="flex items-center gap-3">
-                  <ShieldAlert className="w-6 h-6" />
-                  <h3 className="font-headline font-black text-xl uppercase italic">SECURITY_OVERSIGHT</h3>
+              <div className="p-10 space-y-6 bg-secondary/10 hover:bg-foreground hover:text-background transition-all group">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 border-2 border-foreground group-hover:border-background">
+                    <ShieldAlert className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-2xl font-black italic uppercase tracking-tighter">Oversight</h3>
                 </div>
-                <p className="text-sm font-bold opacity-60 uppercase">System temperature logs show minor throttling. Check fan curves.</p>
-                <Button variant="ghost" className="w-full rounded-none border-2 border-foreground/20 font-black text-xs uppercase tracking-widest hover:border-foreground transition-all">
-                  DIAGNOSTICS
+                <p className="text-xs font-bold uppercase tracking-tight opacity-60 group-hover:opacity-100">Thermal throttling detected in previous session. Optimize curves.</p>
+                <Button variant="outline" className="w-full rounded-none border-2 border-foreground font-black text-[10px] uppercase tracking-widest group-hover:bg-background group-hover:text-foreground">
+                  DIAGNOSE_THERMALS
                 </Button>
               </div>
             </div>
           </main>
 
-          <footer className="p-8 border-t-4 border-foreground bg-secondary/50">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="text-[10px] font-black uppercase tracking-[0.3em] opacity-40">
-                GAMESPEC_GUARD_OS // V3.0.42_STABLE
+          <footer className="p-10 border-t-4 border-foreground bg-secondary/30">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+              <div className="text-[10px] font-black uppercase tracking-[0.4em] opacity-40">
+                GAMESPEC_GUARD_OS // BUILD_V3.0.42_STABLE
               </div>
-              <div className="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] opacity-60">
-                <a href="#" className="hover:opacity-100">Protocol_Docs</a>
-                <a href="#" className="hover:opacity-100">Bypass_Security</a>
-                <a href="#" className="hover:opacity-100">Node_Status</a>
+              <div className="flex gap-10 text-[10px] font-black uppercase tracking-[0.2em] opacity-60">
+                <a href="#" className="hover:opacity-100 hover:tracking-[0.3em] transition-all">Protocol_Docs</a>
+                <a href="#" className="hover:opacity-100 hover:tracking-[0.3em] transition-all">Network_Status</a>
+                <a href="#" className="hover:opacity-100 hover:tracking-[0.3em] transition-all">Bypass_Security</a>
               </div>
             </div>
           </footer>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -21,7 +22,9 @@ import {
   Terminal,
   Zap,
   Search,
-  Cloud
+  Cloud,
+  ChevronRight,
+  Activity
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -60,184 +63,184 @@ export function SpecAnalyzer() {
     }
   };
 
-  const CompatibilityIcon = ({ verdict }: { verdict: string }) => {
-    if (verdict === 'Fully Compatible') return <CheckCircle2 className="w-12 h-12 text-foreground" />;
-    if (verdict === 'Borderline') return <AlertTriangle className="w-12 h-12 text-foreground" />;
-    return <XCircle className="w-12 h-12 text-foreground" />;
+  const CompatibilityVerdict = ({ verdict }: { verdict: string }) => {
+    const isGood = verdict === 'Fully Compatible';
+    const isMeh = verdict === 'Borderline';
+    
+    return (
+      <div className={cn(
+        "p-8 border-4 border-foreground shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] flex items-center gap-6",
+        isGood ? "bg-foreground text-background" : "bg-background text-foreground"
+      )}>
+        {isGood ? <CheckCircle2 className="w-16 h-16" /> : isMeh ? <AlertTriangle className="w-16 h-16" /> : <XCircle className="w-16 h-16" />}
+        <div>
+          <h3 className="text-5xl font-black italic tracking-tighter uppercase leading-none">{verdict}</h3>
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] mt-2 opacity-60 italic">Hardware_Verdict_Confirmed</p>
+        </div>
+      </div>
+    );
   };
 
   return (
-    <div className="space-y-12">
-      <section className="grid lg:grid-cols-2 gap-8 items-start text-foreground">
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <h2 className="font-headline text-3xl font-black tracking-tighter flex items-center gap-3">
-              <Terminal className="w-8 h-8" />
-              DIAGNOSTIC_INPUT
-            </h2>
-            <p className="text-muted-foreground font-medium uppercase text-xs tracking-[0.2em] opacity-60">System Ready for Hardware Analysis</p>
+    <div className="space-y-16">
+      <div className="grid lg:grid-cols-2 gap-12">
+        {/* INPUT PANEL */}
+        <div className="space-y-8">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="bg-foreground text-background p-2">
+                <Terminal className="w-6 h-6" />
+              </div>
+              <h2 className="text-3xl font-black italic tracking-tighter uppercase">Diagnostic_Entry</h2>
+            </div>
+            <p className="text-xs font-bold uppercase tracking-widest opacity-40">Awaiting Hardware Specification Stream...</p>
           </div>
-          
-          <div className="space-y-6 bg-secondary p-8 border-l-8 border-foreground shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] dark:shadow-[12px_12px_0px_0px_rgba(255,255,255,0.05)]">
-            <div className="space-y-2">
-              <label className="text-[10px] font-headline uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
-                <Search className="w-3 h-3" /> TARGET_SOFTWARE_ID
+
+          <div className="p-8 border-4 border-foreground bg-secondary/30 space-y-8 relative overflow-hidden">
+            <div className="scanline" />
+            <div className="space-y-3">
+              <label className="text-[10px] font-black uppercase tracking-[0.4em] opacity-60 flex items-center gap-2">
+                <Search className="w-3 h-3" /> Target_Application_ID
               </label>
               <Input 
-                placeholder="e.g., BLACK MYTH: WUKONG..." 
-                className="bg-background border-2 border-foreground/20 rounded-none focus-visible:ring-0 focus-visible:border-foreground transition-all font-headline text-lg placeholder:opacity-20 h-14"
+                placeholder="e.g., CYBERPUNK 2077" 
+                className="rounded-none border-2 border-foreground bg-background h-14 font-headline text-xl font-bold italic placeholder:opacity-20 focus-visible:ring-0"
                 value={gameName}
                 onChange={(e) => setGameName(e.target.value)}
               />
             </div>
-            <div className="space-y-2">
-              <label className="text-[10px] font-headline uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
-                <Cpu className="w-3 h-3" /> HARDWARE_SPEC_DUMP
+            
+            <div className="space-y-3">
+              <label className="text-[10px] font-black uppercase tracking-[0.4em] opacity-60 flex items-center gap-2">
+                <Activity className="w-3 h-3" /> Raw_Spec_Data_Dump
               </label>
               <Textarea 
-                placeholder="PASTE DXDIAG OR SYSTEM LOGS HERE..." 
-                className="min-h-[220px] bg-background border-2 border-foreground/20 rounded-none focus-visible:ring-0 focus-visible:border-foreground transition-all resize-none font-code text-xs placeholder:opacity-20 leading-relaxed"
+                placeholder="PASTE DXDIAG OR SYSTEM SUMMARY..." 
+                className="rounded-none border-2 border-foreground bg-background min-h-[250px] font-mono text-xs placeholder:opacity-20 leading-relaxed focus-visible:ring-0"
                 value={pcSpecs}
                 onChange={(e) => setPcSpecs(e.target.value)}
               />
             </div>
+
             <Button 
-              onClick={handleAnalyze} 
+              onClick={handleAnalyze}
               disabled={isAnalyzing || !pcSpecs || !gameName}
-              className="w-full h-16 font-headline text-2xl uppercase tracking-tighter rounded-none hover:invert transition-all bg-foreground text-background font-black italic"
+              className="w-full h-20 rounded-none bg-foreground text-background font-black text-2xl italic uppercase tracking-tighter hover:bg-foreground/90 transition-all shadow-[8px_8px_0px_0px_rgba(0,0,0,0.1)] active:translate-x-1 active:translate-y-1 active:shadow-none"
             >
               {isAnalyzing ? (
-                <>
-                  <Loader2 className="mr-3 h-8 w-8 animate-spin" />
-                  SCANNING_SYSTEM...
-                </>
+                <div className="flex items-center gap-3">
+                  <Loader2 className="w-8 h-8 animate-spin" />
+                  ANALYZING_NODES...
+                </div>
               ) : (
-                <>
-                  <Zap className="mr-3 h-8 w-8 fill-current" />
-                  INITIATE_GUARD_SCAN
-                </>
+                <div className="flex items-center gap-3">
+                  <Zap className="w-8 h-8 fill-current" />
+                  INITIATE_GUARD_AUDIT
+                </div>
               )}
             </Button>
           </div>
         </div>
 
-        <div className="relative min-h-[580px] flex flex-col items-center justify-center border-4 border-foreground bg-muted/5 p-8 overflow-hidden group">
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] dark:bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]" />
-          
+        {/* RESULTS PANEL */}
+        <div className="relative min-h-[600px] border-4 border-foreground bg-muted/5 p-10 flex flex-col items-center justify-center overflow-hidden">
           {!results && !isAnalyzing && (
-            <div className="text-center space-y-6 relative z-10">
-              <div className="relative">
-                <Shield className="w-40 h-40 mx-auto text-foreground/10" strokeWidth={0.5} />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-headline font-black text-5xl opacity-5 uppercase tracking-tighter italic">IDLE</span>
-                </div>
+            <div className="text-center space-y-8 opacity-20">
+              <Shield className="w-48 h-48 mx-auto" strokeWidth={0.5} />
+              <div className="space-y-2">
+                <p className="text-4xl font-black italic tracking-tighter uppercase">System_Idle</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.4em]">Ready for Verification Sequence</p>
               </div>
-              <p className="font-headline uppercase tracking-[0.4em] text-xs font-bold opacity-30">Diagnostic Protocol Standby</p>
             </div>
           )}
 
           {isAnalyzing && (
-            <div className="space-y-8 text-center relative z-10">
-              <div className="relative inline-block">
-                <Shield className="w-48 h-48 animate-pulse text-foreground" strokeWidth={0.5} />
+            <div className="text-center space-y-12">
+              <div className="relative w-48 h-48 mx-auto">
+                <div className="absolute inset-0 border-4 border-foreground border-t-transparent rounded-full animate-spin" />
+                <div className="absolute inset-4 border-4 border-foreground border-b-transparent rounded-full animate-spin [animation-duration:1.5s]" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                   <div className="w-20 h-20 border-4 border-foreground border-t-transparent rounded-full animate-spin"></div>
+                  <Shield className="w-20 h-20" />
                 </div>
               </div>
-              <div className="space-y-3">
-                <p className="font-headline text-4xl font-black uppercase italic tracking-tighter animate-pulse">Scanning_Nodes</p>
-                <p className="font-code text-[10px] uppercase tracking-widest opacity-40">Verifying vertex shaders and core clock speeds...</p>
+              <div className="space-y-4">
+                <h3 className="text-4xl font-black italic tracking-tighter uppercase animate-pulse">Scanning_Architecture</h3>
+                <p className="font-mono text-[10px] uppercase tracking-widest opacity-40">Cross-referencing vertex shader compatibility...</p>
               </div>
             </div>
           )}
 
           {results && (
-            <div className="w-full space-y-8 relative z-10 mono-reveal-item">
-              <div className="flex items-center gap-6 p-6 border-4 border-foreground bg-foreground text-background shadow-[10px_10px_0px_0px_rgba(0,0,0,0.25)]">
-                <CompatibilityIcon verdict={results.compatibilityVerdict} />
-                <div>
-                  <h3 className="font-headline text-5xl font-black leading-none uppercase italic tracking-tighter">{results.compatibilityVerdict}</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] mt-3 opacity-60">Verification_Timestamp: {new Date().toLocaleTimeString()}</p>
-                </div>
-              </div>
+            <div className="w-full space-y-8 mono-reveal-item">
+              <CompatibilityVerdict verdict={results.compatibilityVerdict} />
 
               <div className="grid grid-cols-1 gap-4">
                 {[
-                  { icon: Cpu, label: 'CENTRAL_PROCESSING_UNIT', data: results.cpuCompatibility },
-                  { icon: Monitor, label: 'GRAPHICS_ACCELERATOR', data: results.gpuCompatibility },
-                  { icon: Database, label: 'VOLATILE_MEMORY_BUFFER', data: results.ramCompatibility }
+                  { icon: Cpu, label: 'CPU_AUDIT', data: results.cpuCompatibility },
+                  { icon: Monitor, label: 'GPU_AUDIT', data: results.gpuCompatibility },
+                  { icon: Database, label: 'RAM_AUDIT', data: results.ramCompatibility }
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-5 p-6 border-2 border-foreground hover:bg-foreground hover:text-background transition-all group cursor-default" style={{ animationDelay: `${idx * 0.1}s` }}>
-                    <div className="p-3 border-2 border-current rounded-none">
-                      <item.icon className="w-7 h-7" />
+                  <div key={idx} className="flex items-center gap-6 p-6 border-2 border-foreground bg-background hover:bg-secondary transition-colors group">
+                    <div className="p-3 border-2 border-foreground group-hover:bg-foreground group-hover:text-background transition-colors">
+                      <item.icon className="w-6 h-6" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[10px] uppercase font-headline font-black tracking-[0.25em] opacity-40 group-hover:opacity-100 mb-1">{item.label}</p>
-                      <p className="font-bold text-sm leading-tight uppercase truncate">{item.data?.reason || 'Protocol Verified.'}</p>
+                    <div className="flex-1">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 mb-1">{item.label}</p>
+                      <p className="font-bold text-sm uppercase leading-tight">{item.data?.reason || 'Verified.'}</p>
                     </div>
                     <div className={cn(
-                      "w-12 h-12 flex items-center justify-center border-2 border-current flex-shrink-0",
-                      item.data?.meetsRequirement ? "bg-foreground/5" : "bg-destructive/10"
+                      "w-10 h-10 border-2 border-foreground flex items-center justify-center",
+                      item.data?.meetsRequirement ? "bg-foreground text-background" : "bg-destructive/10 text-foreground"
                     )}>
-                      {item.data?.meetsRequirement ? (
-                        <CheckCircle2 className="w-7 h-7" />
-                      ) : (
-                        <XCircle className="w-7 h-7" />
-                      )}
+                      {item.data?.meetsRequirement ? <CheckCircle2 className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="p-6 border-2 border-foreground bg-secondary/40 relative">
-                <div className="absolute -top-3 left-4 bg-foreground text-background text-[9px] px-3 py-0.5 font-black uppercase tracking-widest">GUARD_FEEDBACK</div>
-                <p className="italic text-xl font-bold leading-tight">"{supportMessage}"</p>
+              <div className="p-8 border-l-8 border-foreground bg-secondary/30 italic">
+                <p className="text-2xl font-black tracking-tight leading-none uppercase">"{supportMessage}"</p>
               </div>
 
               {results.compatibilityVerdict === 'Not Compatible' && (
-                <div className="p-8 bg-foreground text-background space-y-6 border-4 border-double border-background">
-                  <div className="flex items-center gap-4">
-                    <Cloud className="w-10 h-10 animate-bounce" />
-                    <h4 className="font-headline text-3xl font-black italic tracking-tighter uppercase leading-none">Cloud_Override_Active</h4>
-                  </div>
-                  <p className="text-xs font-bold uppercase tracking-[0.1em] leading-relaxed opacity-80">
-                    Local hardware failure detected. Activating cloud bypass sequence. Stream {gameName} at max settings via our high-latency optimized server nodes.
-                  </p>
-                  <Button variant="secondary" className="w-full bg-background text-foreground hover:bg-muted font-black text-2xl uppercase rounded-none h-16 border-4 border-foreground shadow-[6px_6px_0px_0px_rgba(255,255,255,0.3)] active:shadow-none active:translate-x-1 active:translate-y-1 transition-all">
-                    START_STREAM - ₹1,000 / MO
-                  </Button>
-                </div>
+                <Button className="w-full h-20 rounded-none bg-foreground text-background font-black text-2xl uppercase italic tracking-tighter hover:invert transition-all border-4 border-foreground">
+                  <Cloud className="mr-4 h-8 w-8" />
+                  ACTIVATE_CLOUD_NODE - ₹1,000/MO
+                </Button>
               )}
             </div>
           )}
         </div>
-      </section>
+      </div>
 
+      {/* RECOMMENDATIONS */}
       {recommendations && (
-        <section className="space-y-10 mono-reveal-item pt-12 text-foreground" style={{ animationDelay: '0.4s' }}>
-          <div className="flex items-center justify-between border-b-8 border-foreground pb-6">
+        <div className="space-y-10 pt-16 border-t-8 border-foreground">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Gamepad2 className="w-12 h-12" />
-              <h2 className="font-headline text-5xl font-black uppercase tracking-tighter italic leading-none">Optimized_Deployments</h2>
+              <Gamepad2 className="w-10 h-10" />
+              <h2 className="text-5xl font-black italic tracking-tighter uppercase leading-none">Compatible_Deployments</h2>
             </div>
-            <div className="hidden md:block h-3 w-48 bg-foreground/10" />
+            <div className="h-2 w-32 bg-foreground/10 hidden md:block" />
           </div>
-          <div className="grid md:grid-cols-3 gap-10">
+
+          <div className="grid md:grid-cols-3 gap-8">
             {recommendations.recommendedGames.map((game, idx) => (
-              <Card key={idx} className="rounded-none border-4 border-foreground hover:translate-x-3 hover:-translate-y-3 transition-transform duration-300 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] dark:shadow-[10px_10px_0px_0px_rgba(255,255,255,0.05)] bg-card overflow-hidden group/card">
-                <CardHeader className="bg-foreground text-background p-5 border-b-4 border-foreground group-hover/card:bg-muted-foreground transition-colors">
-                  <CardTitle className="font-headline text-2xl font-black uppercase italic leading-none tracking-tighter">{game.title}</CardTitle>
+              <Card key={idx} className="rounded-none border-4 border-foreground bg-background shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] hover:translate-x-2 hover:-translate-y-2 transition-all group">
+                <CardHeader className="bg-foreground text-background p-6 border-b-4 border-foreground">
+                  <CardTitle className="text-2xl font-black italic uppercase tracking-tighter leading-none">{game.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="p-8 space-y-8">
-                  <p className="text-sm font-bold leading-relaxed opacity-70 uppercase tracking-tight">{game.reason}</p>
-                  <Button className="w-full uppercase font-headline font-black tracking-[0.2em] border-2 border-foreground rounded-none bg-background text-foreground hover:bg-foreground hover:text-background transition-all h-14 text-xs">
-                    INITIATE_REFERRAL
+                <CardContent className="p-8 space-y-6">
+                  <p className="text-xs font-bold uppercase tracking-tight opacity-70 leading-relaxed">{game.reason}</p>
+                  <Button variant="outline" className="w-full h-14 rounded-none border-2 border-foreground font-black text-xs uppercase tracking-widest hover:bg-foreground hover:text-background transition-all">
+                    INITIATE_LINK
+                    <ChevronRight className="ml-2 w-4 h-4" />
                   </Button>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </section>
+        </div>
       )}
     </div>
   );
