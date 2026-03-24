@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -103,7 +102,7 @@ export function SpecAnalyzer() {
                 <Search className="w-3 h-3" /> Target_Application_ID
               </label>
               <Input 
-                placeholder="e.g., CYBERPUNK 2077" 
+                placeholder="e.g., BLACK MYTH: WUKONG" 
                 className="rounded-none border-2 border-foreground bg-background h-14 font-headline text-xl font-bold italic placeholder:opacity-20 focus-visible:ring-0"
                 value={gameName}
                 onChange={(e) => setGameName(e.target.value)}
@@ -115,7 +114,7 @@ export function SpecAnalyzer() {
                 <Activity className="w-3 h-3" /> Raw_Spec_Data_Dump
               </label>
               <Textarea 
-                placeholder="PASTE DXDIAG OR SYSTEM SUMMARY..." 
+                placeholder="PASTE YOUR SYSTEM SPECS OR DXDIAG OUTPUT..." 
                 className="rounded-none border-2 border-foreground bg-background min-h-[250px] font-mono text-xs placeholder:opacity-20 leading-relaxed focus-visible:ring-0"
                 value={pcSpecs}
                 onChange={(e) => setPcSpecs(e.target.value)}
@@ -221,7 +220,7 @@ export function SpecAnalyzer() {
                 <CardContent className="p-8 space-y-6">
                   <p className="text-xs font-bold uppercase tracking-tight opacity-70 leading-relaxed">{game.reason}</p>
                   <Button variant="outline" className="w-full h-14 rounded-none border-2 border-foreground font-black text-xs uppercase tracking-widest hover:bg-foreground hover:text-background transition-all">
-                    INITIATE_LINK
+                    PURCHASE_PROTOCOL
                     <ChevronRight className="ml-2 w-4 h-4" />
                   </Button>
                 </CardContent>

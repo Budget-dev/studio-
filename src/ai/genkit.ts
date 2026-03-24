@@ -1,12 +1,10 @@
-
 import { genkit } from 'genkit';
-import { openai } from 'genkitx-openai';
+import { openAI } from 'genkitx-openai';
 
 export const ai = genkit({
   plugins: [
-    // Correctly initialize the community OpenAI plugin for Genkit 1.x
-    // Passing the configuration directly as a plugin
-    openai({
+    // Correctly initialize the community OpenAI plugin for Genkit 1.x with proper naming
+    openAI({
       apiKey: process.env.OPENROUTER_API_KEY,
       baseURL: 'https://openrouter.ai/api/v1',
     }),
