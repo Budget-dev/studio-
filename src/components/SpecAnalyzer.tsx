@@ -18,14 +18,12 @@ import {
   Database, 
   Loader2, 
   Gamepad2, 
-  Sparkles, 
-  Cloud, 
   Shield,
   Terminal,
   Zap,
-  Search
+  Search,
+  Cloud
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 export function SpecAnalyzer() {
@@ -71,7 +69,7 @@ export function SpecAnalyzer() {
 
   return (
     <div className="space-y-12">
-      <section className="grid lg:grid-cols-2 gap-8 items-start">
+      <section className="grid lg:grid-cols-2 gap-8 items-start text-foreground">
         <div className="space-y-6">
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-black tracking-tighter flex items-center gap-3">
@@ -144,7 +142,6 @@ export function SpecAnalyzer() {
             <div className="space-y-8 text-center relative z-10">
               <div className="relative inline-block">
                 <Shield className="w-48 h-48 animate-pulse text-foreground" strokeWidth={0.5} />
-                <div className="scanline"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
                    <div className="w-20 h-20 border-4 border-foreground border-t-transparent rounded-full animate-spin"></div>
                 </div>
@@ -219,7 +216,7 @@ export function SpecAnalyzer() {
       </section>
 
       {recommendations && (
-        <section className="space-y-10 mono-reveal-item pt-12" style={{ animationDelay: '0.4s' }}>
+        <section className="space-y-10 mono-reveal-item pt-12 text-foreground" style={{ animationDelay: '0.4s' }}>
           <div className="flex items-center justify-between border-b-8 border-foreground pb-6">
             <div className="flex items-center gap-4">
               <Gamepad2 className="w-12 h-12" />
