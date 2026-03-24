@@ -1,15 +1,15 @@
-
 'use server';
 /**
- * @fileOverview A simple diagnostic flow to test the OpenRouter API connection.
+ * @fileOverview Diagnostic flow to test OpenRouter connectivity using direct fetch.
  */
 
-import { ai } from '@/ai/genkit';
+import { callOpenRouter } from '@/ai/genkit';
 
 export async function testOpenRouter() {
   try {
-    const { text } = await ai.generate({
+    const text = await callOpenRouter({ 
       prompt: 'Respond with "System Online" to verify connectivity.',
+      isJson: false 
     });
     return { success: true, message: text || 'Connection successful.' };
   } catch (error: any) {

@@ -1,80 +1,38 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for intelligently recommending games based on PC specifications and user preferences.
- *
- * - recommendGames - A function that handles the game recommendation process.
- * - RecommendGamesInput - The input type for the recommendGames function.
- * - RecommendGamesOutput - The return type for the recommendGames function.
+ * @fileOverview A flow for intelligently recommending games using direct OpenRouter fetch.
  */
 
-import { ai } from '@/ai/genkit';
+import { ai, callOpenRouter } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const RecommendGamesInputSchema = z.object({
-  pcSpecs: z
-    .string()
-    .describe(
-      'A detailed string describing the user\'s PC specifications, e.g., "CPU: Intel Core i7-10700K, GPU: NVIDIA GeForce RTX 3070, RAM: 16GB DDR4, Storage: 1TB SSD".'
-    ),
-  gamePreferences: z
-    .string()
-    .optional()
-    .describe(
-      'Optional: User preferences for game genres or types, e.g., "RPG, open-world, strategy games" or "games with good graphics".'
-    ),
+  pcSpecs: z.string(),
+  gamePreferences: z.string().optional(),
 });
 export type RecommendGamesInput = z.infer<typeof RecommendGamesInputSchema>;
 
-const RecommendedGameSchema = z.object({
-  title: z.string().describe('The title of the recommended game.'),
-  reason: z
-    .string()
-    .describe('A brief explanation of why this game is recommended and compatible.'),
-});
-
 const RecommendGamesOutputSchema = z.object({
-  recommendedGames: z
-    .array(RecommendedGameSchema)
-    .describe('A list of games recommended based on the PC specs and preferences.'),
-  supportMessage: z
-    .string()
-    .describe(
-      "A personalized, supportive message for the user, using phrases like 'We got you, bro' or 'and that's okay'."
-    ),
+  recommendedGames: z.array(z.object({
+    title: z.string(),
+    reason: z.string(),
+  })),
+  supportMessage: z.string(),
 });
 export type RecommendGamesOutput = z.infer<typeof RecommendGamesOutputSchema>;
 
-export async function recommendGames(
-  input: RecommendGamesInput
-): Promise<RecommendGamesOutput> {
-  return recommendGamesFlow(input);
-}
-
-const prompt = ai.definePrompt({
-  name: 'recommendGamesPrompt',
-  input: { schema: RecommendGamesInputSchema },
-  output: { schema: RecommendGamesOutputSchema },
-  prompt: `You are an expert game recommender. Your task is to recommend games that the user can play based on their PC specifications and preferences.
-
-PC Specifications: {{{pcSpecs}}}
-
-{{#if gamePreferences}}
-User Game Preferences: {{{gamePreferences}}}
-{{/if}}
-
-Provide a list of 3-5 games that would run well on these specifications and match the user's preferences if provided. For each game, provide a brief reason for the recommendation and compatibility.
-
-Also, include a personalized, supportive message for the user at the end of your recommendations. Use phrases like 'We got you, bro' or 'and that\'s okay' in your message. Your tone should be encouraging and friendly. Do not use markdown for the output.`,
-});
-
-const recommendGamesFlow = ai.defineFlow(
+export async function recommendGames(input: RecommendGamesInput): Promise<RecommendGamesOutput> {
+  const prompt = `Recommend 3-5 games compatible with these PC specs: ${input.pcSpecs}. 
+  Preferences: ${input.gamePreferences || 'none'}.
+  
+  Respond with a JSON object:
   {
-    name: 'recommendGamesFlow',
-    inputSchema: RecommendGamesInputSchema,
-    outputSchema: RecommendGamesOutputSchema,
-  },
-  async (input) => {
-    const { output } = await prompt(input);
-    return output!;
-  }
-);
+    "recommendedGames": [ { "title": "Game Name", "reason": "Why it runs well" } ],
+    "supportMessage": "Friendly message including 'We got you, bro' or 'and that's okay'"
+  }`;
+
+  const system = "You are an expert game recommender. Return valid JSON only.";
+  
+  const result = await callOpenRouter({ prompt, system, isJson: true });
+  return result as RecommendGamesOutput;
+}
