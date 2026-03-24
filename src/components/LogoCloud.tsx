@@ -6,7 +6,7 @@ import { InfiniteSlider } from '@/components/ui/infinite-slider';
 import { ProgressiveBlur } from '@/components/ui/progressive-blur';
 
 type Logo = {
-  src: string;
+  src?: string;
   alt: string;
 };
 
@@ -22,7 +22,7 @@ export function LogoCloud({ logos }: LogoCloudProps) {
       </div>
       
       <div className="relative">
-        <InfiniteSlider speed={40} gap={80}>
+        <InfiniteSlider speed={40} gap={80} reverse>
           {logos.map((logo, i) => (
             <div key={i} className="flex items-center gap-2 grayscale brightness-200 contrast-200">
               <span className="text-2xl font-black italic tracking-tighter uppercase whitespace-nowrap">{logo.alt}</span>

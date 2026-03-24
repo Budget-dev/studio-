@@ -1,9 +1,11 @@
+
 'use client';
 
 import { useState } from 'react';
 import { analyzePcSpecs, type PcSpecAnalyzerOutput } from '@/ai/flows/ai-pc-spec-analyzer-flow';
 import { recommendGames, type RecommendGamesOutput } from '@/ai/flows/intelligent-game-recommendations';
 import { personalizeSupportMessage } from '@/ai/flows/personalized-support-messaging';
+import { testOpenRouter } from '@/ai/flows/test-api-flow';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
@@ -23,17 +25,41 @@ import {
   Search,
   Cloud,
   ChevronRight,
-  Activity
+  Activity,
+  ShieldCheck,
+  ShieldAlert
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export function SpecAnalyzer() {
+  const { toast } = useToast();
   const [pcSpecs, setPcSpecs] = useState('');
   const [gameName, setGameName] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isTesting, setIsTesting] = useState(false);
   const [results, setResults] = useState<PcSpecAnalyzerOutput | null>(null);
   const [recommendations, setRecommendations] = useState<RecommendGamesOutput | null>(null);
   const [supportMessage, setSupportMessage] = useState<string>('');
+
+  const handleTestAPI = async () => {
+    setIsTesting(true);
+    const res = await testOpenRouter();
+    setIsTesting(false);
+    
+    if (res.success) {
+      toast({
+        title: "CONNECTION_SECURED",
+        description: res.message,
+      });
+    } else {
+      toast({
+        variant: "destructive",
+        title: "PROTOCOL_FAILURE",
+        description: res.message,
+      });
+    }
+  };
 
   const handleAnalyze = async () => {
     if (!pcSpecs || !gameName) return;
@@ -57,6 +83,11 @@ export function SpecAnalyzer() {
       setSupportMessage(support.message);
     } catch (error) {
       console.error('Analysis failed', error);
+      toast({
+        variant: "destructive",
+        title: "ANALYSIS_ABORTED",
+        description: "Hardware telemetry failed to sync. Please verify spec format.",
+      });
     } finally {
       setIsAnalyzing(false);
     }
@@ -82,6 +113,24 @@ export function SpecAnalyzer() {
 
   return (
     <div className="space-y-16">
+      {/* Diagnostic Tools */}
+      <div className="flex justify-end gap-4">
+        <Button 
+          variant="outline" 
+          size="sm"
+          onClick={handleTestAPI}
+          disabled={isTesting}
+          className="rounded-none border-2 border-foreground font-black text-[10px] uppercase tracking-widest px-6"
+        >
+          {isTesting ? (
+            <Loader2 className="w-3 h-3 animate-spin mr-2" />
+          ) : (
+            <ShieldCheck className="w-3 h-3 mr-2" />
+          )}
+          TEST_API_PROTOCOL
+        </Button>
+      </div>
+
       <div className="grid lg:grid-cols-2 gap-12">
         {/* INPUT PANEL */}
         <div className="space-y-8">
