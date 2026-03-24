@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Shield, Menu, Terminal, MessageSquare, LayoutDashboard, Zap, Info, Mail, CreditCard } from 'lucide-react';
+import { Shield, Menu, Terminal, MessageSquare, LayoutDashboard, Zap, Info, Mail, CreditCard, Cloud } from 'lucide-react';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,11 @@ export function Navigation() {
       label: 'Analyzer',
       href: '/analyzer',
       icon: Terminal,
+    },
+    {
+      label: 'Cloud_Nodes',
+      href: '/cloud',
+      icon: Cloud,
     },
     {
       label: 'Pricing',

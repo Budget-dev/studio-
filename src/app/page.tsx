@@ -23,7 +23,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-black text-white">
+    <div className="relative min-h-screen w-full overflow-hidden bg-black text-white font-body">
       <BeamsBackground />
 
       <Navigation />
@@ -128,7 +128,7 @@ export default function Home() {
           <div className="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] opacity-60 text-white">
             <Link href="/about" className="hover:opacity-100 transition-opacity">About</Link>
             <Link href="/contact" className="hover:opacity-100 transition-opacity">Contact</Link>
-            <Link href="/analyzer" className="hover:opacity-100 transition-opacity">Cloud Streaming</Link>
+            <Link href="/cloud" className="hover:opacity-100 transition-opacity">Cloud Console</Link>
           </div>
         </div>
       </footer>
