@@ -1,12 +1,24 @@
 
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import './globals.css';
 import { ChatFloatingButton } from '@/components/ChatFloatingButton';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'GameSpec Guard | Pro AI Hardware Analysis',
-  description: 'AI-powered PC specification analyzer and game compatibility checker.',
+  title: 'GameSpec Guard | Can You Run It? World #1 AI Spec Analyzer',
+  description: 'Instant AI-powered PC specification analyzer. Check game compatibility, get hardware upgrade advice, and play any game on our World #1 Cloud Nodes.',
+  keywords: ['PC Requirements', 'Can I Run It', 'Game Compatibility', 'Hardware Audit', 'Cloud Gaming', 'GPU Check', 'RAM Upgrade'],
+  openGraph: {
+    title: 'GameSpec Guard | Pro AI Hardware Analysis',
+    description: 'Definitive game compatibility verdicts and hardware optimization protocols.',
+    type: 'website',
+    images: ['https://picsum.photos/seed/guard-seo/1200/630'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GameSpec Guard | AI Hardware Diagnostics',
+    description: 'Paste your specs, pick a game, get a verdict. We got you, bro.',
+  }
 };
 
 export default function RootLayout({
