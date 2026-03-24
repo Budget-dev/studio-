@@ -4,7 +4,7 @@
 import { motion } from "framer-motion";
 import { twMerge } from "tailwind-merge";
 import React from "react";
-import { Cpu, Monitor, Zap, Gamepad2, Database } from "lucide-react";
+import { Cpu, Monitor, Zap, Gamepad2, Database, Shield } from "lucide-react";
 
 export const Circle = ({ className, children, idx, ...rest }: any) => {
   return (
@@ -99,31 +99,43 @@ export function RadarScanning() {
     <div className="relative w-full h-[400px] flex items-center justify-center overflow-hidden">
       <Radar className="scale-150" />
       
-      {/* Gaming components scattered around */}
+      {/* Gaming hardware telemetry icons */}
       <IconContainer 
         icon={<Cpu className="w-6 h-6" />} 
-        text="CPU_SCAN" 
+        text="CPU_AUDIT" 
         delay={0.2}
         className="-translate-x-32 -translate-y-20"
       />
       <IconContainer 
         icon={<Monitor className="w-6 h-6" />} 
-        text="GPU_SYNC" 
+        text="GPU_MAPPING" 
         delay={0.4}
         className="translate-x-32 -translate-y-16"
       />
       <IconContainer 
         icon={<Zap className="w-6 h-6" />} 
-        text="LATENCY_CHECK" 
+        text="NODE_SYNC" 
         delay={0.6}
         className="-translate-x-24 translate-y-24"
       />
       <IconContainer 
         icon={<Gamepad2 className="w-6 h-6" />} 
-        text="GAME_MATCH" 
+        text="GAME_PARSING" 
         delay={0.8}
         className="translate-x-28 translate-y-20"
       />
+    </div>
+  );
+}
+
+export function IdleEmblem() {
+  return (
+    <div className="flex flex-col items-center justify-center space-y-8 py-20 opacity-20">
+      <Shield className="w-48 h-48" strokeWidth={0.5} />
+      <div className="text-center space-y-2">
+        <p className="text-4xl font-black italic tracking-tighter uppercase">System_Idle</p>
+        <p className="text-[10px] font-black uppercase tracking-[0.4em]">Awaiting hardware audit sequence</p>
+      </div>
     </div>
   );
 }

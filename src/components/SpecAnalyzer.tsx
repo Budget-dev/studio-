@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { RadarScanning } from '@/components/RadarAnimation';
+import { RadarScanning, IdleEmblem } from '@/components/RadarAnimation';
 import { 
   CheckCircle2, 
   AlertTriangle, 
@@ -19,7 +19,6 @@ import {
   Database, 
   Loader2, 
   Gamepad2, 
-  Shield,
   Terminal,
   Zap,
   Search,
@@ -146,13 +145,7 @@ export function SpecAnalyzer() {
         {/* RESULTS PANEL */}
         <div className="relative min-h-[600px] border-4 border-foreground bg-muted/5 p-10 flex flex-col items-center justify-center overflow-hidden">
           {!results && !isAnalyzing && (
-            <div className="text-center space-y-8 opacity-20">
-              <Shield className="w-48 h-48 mx-auto" strokeWidth={0.5} />
-              <div className="space-y-2">
-                <p className="text-4xl font-black italic tracking-tighter uppercase">System_Idle</p>
-                <p className="text-[10px] font-black uppercase tracking-[0.4em]">Ready for Verification Sequence</p>
-              </div>
-            </div>
+            <IdleEmblem />
           )}
 
           {isAnalyzing && (
@@ -160,7 +153,7 @@ export function SpecAnalyzer() {
               <RadarScanning />
               <div className="text-center space-y-4">
                 <h3 className="text-4xl font-black italic tracking-tighter uppercase animate-pulse">Scanning_Architecture</h3>
-                <p className="font-mono text-[10px] uppercase tracking-widest opacity-40">Cross-referencing vertex shader compatibility...</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest opacity-40">Cross-referencing hardware telemetry...</p>
               </div>
             </div>
           )}
