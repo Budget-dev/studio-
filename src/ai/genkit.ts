@@ -9,6 +9,6 @@ export const ai = genkit({
       baseURL: 'https://openrouter.ai/api/v1',
     }),
   ],
-  // Using a highly capable and fast model available via OpenRouter
+  // Using a highly capable model available via OpenRouter
   model: 'openai/google/gemini-2.0-flash-001',
 });
