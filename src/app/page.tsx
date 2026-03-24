@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, type FC, type ReactNode } from "react"
@@ -9,6 +10,8 @@ import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive, G
 import { Navigation } from "@/components/Navigation"
 import { SpecAnalyzer } from "@/components/SpecAnalyzer"
 import { Globe } from "@/components/Globe"
+import { LogoCloud } from "@/components/LogoCloud"
+import { PricingSection } from "@/components/PricingSection"
 
 // ============================================================================
 // BEAMS COMPONENT (3D Background)
@@ -126,12 +129,12 @@ vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 
 vec3 fade(vec3 t) {return t*t*t*(t*(t*6.0-15.0)+10.0);}
 
-float cnoise(vec3 P){
-  vec3 Pi0 = floor(P);
+float cnoise(vec3 Pf){
+  vec3 Pi0 = floor(Pf);
   vec3 Pi1 = Pi0 + vec3(1.0);
   Pi0 = mod(Pi0, 289.0);
   Pi1 = mod(Pi1, 289.0);
-  vec3 Pf0 = fract(P);
+  vec3 Pf0 = fract(Pf);
   vec3 Pf1 = Pf0 - vec3(1.0);
   vec4 ix = vec4(Pi0.x, Pi1.x, Pi0.x, Pi1.x);
   vec4 iy = vec4(Pi0.yy, Pi1.yy);
@@ -406,6 +409,17 @@ const Beams: FC<BeamsProps> = ({
 // ============================================================================
 
 export default function Home() {
+  const logos = [
+    { src: "#", alt: "NVIDIA" },
+    { src: "#", alt: "INTEL" },
+    { src: "#", alt: "AMD" },
+    { src: "#", alt: "RAZER" },
+    { src: "#", alt: "ASUS" },
+    { src: "#", alt: "LOGITECH" },
+    { src: "#", alt: "CORSAIR" },
+    { src: "#", alt: "GIGABYTE" },
+  ];
+
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-black text-white">
       {/* 3D Background */}
@@ -459,7 +473,7 @@ export default function Home() {
         <SpecAnalyzer />
 
         {/* Global Network Section */}
-        <section className="bg-white text-black py-24 -mx-6 lg:-mx-8 px-6 lg:px-8">
+        <section className="bg-white text-black py-24 -mx-6 lg:-mx-8 px-6 lg:px-8 border-y-8 border-black">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-8">
@@ -506,6 +520,12 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Pricing Section */}
+        <PricingSection />
+
+        {/* Logo Cloud Section */}
+        <LogoCloud logos={logos} />
       </main>
 
       {/* Footer */}
