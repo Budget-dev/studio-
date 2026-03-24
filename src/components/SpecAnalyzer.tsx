@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { RadarScanning } from '@/components/RadarAnimation';
 import { 
   CheckCircle2, 
   AlertTriangle, 
@@ -155,15 +156,9 @@ export function SpecAnalyzer() {
           )}
 
           {isAnalyzing && (
-            <div className="text-center space-y-12">
-              <div className="relative w-48 h-48 mx-auto">
-                <div className="absolute inset-0 border-4 border-foreground border-t-transparent rounded-full animate-spin" />
-                <div className="absolute inset-4 border-4 border-foreground border-b-transparent rounded-full animate-spin [animation-duration:1.5s]" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Shield className="w-20 h-20" />
-                </div>
-              </div>
-              <div className="space-y-4">
+            <div className="w-full space-y-12">
+              <RadarScanning />
+              <div className="text-center space-y-4">
                 <h3 className="text-4xl font-black italic tracking-tighter uppercase animate-pulse">Scanning_Architecture</h3>
                 <p className="font-mono text-[10px] uppercase tracking-widest opacity-40">Cross-referencing vertex shader compatibility...</p>
               </div>
