@@ -5,7 +5,7 @@ import React, { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, typ
 import * as THREE from "three"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { PerspectiveCamera } from "@react-three/drei"
-import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive } from "lucide-react"
+import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive, Gamepad2 } from "lucide-react"
 import { Navigation } from "@/components/Navigation"
 import { SpecAnalyzer } from "@/components/SpecAnalyzer"
 
@@ -426,31 +426,31 @@ export default function Home() {
       <main className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-24">
         <div className="max-w-4xl space-y-12 mb-20">
           <div className="inline-flex items-center border-2 border-white/10 bg-white/5 backdrop-blur-xl px-6 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/90 font-headline italic">
-            <Terminal className="mr-3 h-4 w-4 text-white" />
-            DIAGNOSTIC_PROTOCOL_V2.0
+            <Gamepad2 className="mr-3 h-4 w-4 text-white" />
+            COMPATIBILITY_PROTOCOL_V3.0
           </div>
           
           <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.85]">
-            HARDWARE <br />
-            <span className="text-stroke-1 opacity-30">INTELLIGENCE.</span>
+            CAN YOUR PC <br />
+            <span className="text-stroke-1 opacity-30">RUN IT?</span>
           </h1>
 
           <p className="text-xl md:text-2xl font-bold border-l-8 border-white pl-8 max-w-2xl leading-tight">
-            Advanced neural-mapping for hardware compatibility. Ensure peak performance for next-gen software deployments.
+            The ultimate AI-driven hardware analysis tool. Paste your specs, pick a game, and get a definitive compatibility verdict in seconds.
           </p>
 
           <div className="flex flex-wrap gap-8 pt-4">
             <div className="flex items-center gap-3">
+              <Terminal className="w-5 h-5" />
+              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Spec_Audit</span>
+            </div>
+            <div className="flex items-center gap-3">
               <Zap className="w-5 h-5" />
-              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Instant_Scan</span>
+              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Instant_Check</span>
             </div>
             <div className="flex items-center gap-3">
-              <Activity className="w-5 h-5" />
-              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Neural_Mapping</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <HardDrive className="w-5 h-5" />
-              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">System_Audit</span>
+              <Star className="w-5 h-5" />
+              <span className="font-headline uppercase text-xs font-bold tracking-widest opacity-60 text-white">Game_Match</span>
             </div>
           </div>
         </div>
@@ -468,7 +468,7 @@ export default function Home() {
           <div className="flex gap-8 text-[10px] font-black uppercase tracking-[0.2em] opacity-60 text-white">
             <a href="#" className="hover:opacity-100 transition-opacity">Documentation</a>
             <a href="#" className="hover:opacity-100 transition-opacity">Privacy</a>
-            <a href="#" className="hover:opacity-100 transition-opacity">Affiliate</a>
+            <a href="#" className="hover:opacity-100 transition-opacity">Cloud Streaming</a>
           </div>
         </div>
       </footer>
