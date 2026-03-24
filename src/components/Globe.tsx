@@ -1,5 +1,4 @@
-
-"use client"
+'use client';
 
 import { useEffect, useRef, useCallback } from "react"
 import createGlobe from "cobe"
@@ -41,19 +40,19 @@ export function Globe({
   markers = [],
   arcs = [],
   className = "",
-  markerColor = [1, 1, 1],
-  baseColor = [0.1, 0.1, 0.1],
-  arcColor = [1, 1, 1],
-  glowColor = [0.1, 0.1, 0.1],
-  dark = 1,
-  mapBrightness = 6,
-  markerSize = 0.05,
-  markerElevation = 0.1,
-  arcWidth = 0.8,
-  arcHeight = 0.3,
+  markerColor = [0.3, 0.45, 0.85],
+  baseColor = [1, 1, 1],
+  arcColor = [0.3, 0.45, 0.85],
+  glowColor = [0.94, 0.93, 0.91],
+  dark = 0,
+  mapBrightness = 10,
+  markerSize = 0.025,
+  markerElevation = 0.01,
+  arcWidth = 0.5,
+  arcHeight = 0.25,
   speed = 0.003,
   theta = 0.2,
-  diffuse = 1.2,
+  diffuse = 1.5,
   mapSamples = 16000,
 }: GlobeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)

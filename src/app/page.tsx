@@ -1,13 +1,14 @@
-
 'use client';
 
 import React, { forwardRef, useImperativeHandle, useEffect, useRef, useMemo, type FC, type ReactNode } from "react"
 import * as THREE from "three"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { PerspectiveCamera } from "@react-three/drei"
-import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive, Gamepad2 } from "lucide-react"
+import { degToRad } from "three/src/math/MathUtils.js"
+import { ArrowRight, Star, Shield, Zap, Terminal, Github, Activity, HardDrive, Gamepad2, Globe as GlobeIcon, Cloud } from "lucide-react"
 import { Navigation } from "@/components/Navigation"
 import { SpecAnalyzer } from "@/components/SpecAnalyzer"
+import { Globe } from "@/components/Globe"
 
 // ============================================================================
 // BEAMS COMPONENT (3D Background)
@@ -389,7 +390,7 @@ const Beams: FC<BeamsProps> = ({
 
   return (
     <CanvasWrapper>
-      <group rotation={[0, 0, THREE.MathUtils.degToRad(rotation)]}>
+      <group rotation={[0, 0, degToRad(rotation)]}>
         <PlaneNoise ref={meshRef} material={beamMaterial} count={beamNumber} width={beamWidth} height={beamHeight} />
         <DirLight color={lightColor} position={[0, 3, 10]} />
       </group>
@@ -423,8 +424,8 @@ export default function Home() {
 
       <Navigation />
 
-      <main className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-24">
-        <div className="max-w-4xl space-y-12 mb-20">
+      <main className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 pt-32 pb-24 space-y-32">
+        <div className="max-w-4xl space-y-12">
           <div className="inline-flex items-center border-2 border-white/10 bg-white/5 backdrop-blur-xl px-6 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/90 font-headline italic">
             <Gamepad2 className="mr-3 h-4 w-4 text-white" />
             COMPATIBILITY_PROTOCOL_V3.0
@@ -456,6 +457,55 @@ export default function Home() {
         </div>
 
         <SpecAnalyzer />
+
+        {/* Global Network Section */}
+        <section className="bg-white text-black py-24 -mx-6 lg:-mx-8 px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div className="space-y-8">
+                <div className="inline-flex items-center bg-black text-white px-4 py-1 text-[10px] font-black uppercase tracking-[0.3em] font-headline">
+                  NETWORK_STATUS: GLOBAL_OVERRIDE
+                </div>
+                <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase italic leading-[0.85]">
+                  WE HAVE 1 MILLION <br />
+                  <span className="text-gray-300">USER NODES</span>
+                </h2>
+                <p className="text-xl font-bold leading-tight max-w-xl">
+                  We have 1 million users to check the pc and using cloud consoles and we are worlds no 1 cloud console provided with less prices.
+                </p>
+                <div className="grid grid-cols-2 gap-8 border-t-2 border-black pt-8">
+                  <div>
+                    <div className="text-4xl font-black italic tracking-tighter">#1 WORLDWIDE</div>
+                    <div className="text-[10px] uppercase font-bold opacity-40 tracking-widest">Market Position</div>
+                  </div>
+                  <div>
+                    <div className="text-4xl font-black italic tracking-tighter">MIN_PRICE</div>
+                    <div className="text-[10px] uppercase font-bold opacity-40 tracking-widest">Cost Analysis</div>
+                  </div>
+                </div>
+              </div>
+              <div className="relative group flex items-center justify-center">
+                <div className="w-full max-w-[600px] aspect-square">
+                  <Globe 
+                    className="w-full h-full"
+                    dark={0}
+                    baseColor={[1, 1, 1]}
+                    markerColor={[0, 0, 0]}
+                    glowColor={[0.9, 0.9, 0.9]}
+                    markers={[
+                      { id: '1', location: [37.7749, -122.4194], label: 'SAN_FRANCISCO' },
+                      { id: '2', location: [51.5074, -0.1278], label: 'LONDON' },
+                      { id: '3', location: [35.6762, 139.6503], label: 'TOKYO' },
+                      { id: '4', location: [28.6139, 77.2090], label: 'NEW_DELHI' },
+                      { id: '5', location: [-33.8688, 151.2093], label: 'SYDNEY' },
+                      { id: '6', location: [25.2048, 55.2708], label: 'DUBAI' }
+                    ]}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
