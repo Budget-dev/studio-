@@ -1,6 +1,8 @@
 
 import type {Metadata} from 'next';
 import './globals.css';
+import { ChatFloatingButton } from '@/components/ChatFloatingButton';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'GameSpec Guard | Pro AI Hardware Analysis',
@@ -21,6 +23,8 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground selection:bg-foreground selection:text-background">
         {children}
+        <ChatFloatingButton />
+        <Toaster />
       </body>
     </html>
   );
